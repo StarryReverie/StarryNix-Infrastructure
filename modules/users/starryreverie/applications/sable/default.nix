@@ -22,7 +22,7 @@ in
             exec ${lib.getExe pkgs.bubblewrap} \
               --dev-bind / / \
               --bind "$sable_data_dir" "''${XDG_DATA_HOME:-$HOME/.local/share}" \
-              -- ${lib.getExe pkgs.pkgsExternal.starrynix-derivations.sable-desktop}
+              -- ${lib.getExe pkgs.pkgsExternal.starrynix-derivations.sable-desktop} --disable-gpu ''${@}
           ''} $out/bin/sable
 
           ln -s ${pkgs.pkgsExternal.starrynix-derivations.sable-desktop}/share $out/share
