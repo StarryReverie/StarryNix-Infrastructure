@@ -47,10 +47,10 @@
       "'": "vim::HelixCollapseSelection",
 
       // Window Management
-      "w i": "workspace::MovePaneUp",
-      "w k": "workspace::MovePaneDown",
-      "w j": "workspace::MovePaneLeft",
-      "w l": "workspace::MovePaneRight",
+      "w i": "workspace::ActivatePaneUp",
+      "w k": "workspace::ActivatePaneDown",
+      "w j": "workspace::ActivatePaneLeft",
+      "w l": "workspace::ActivatePaneRight",
 
       "w w": "workspace::ActivateNextPane",
       "w shift-w": "workspace::ActivatePreviousPane",
