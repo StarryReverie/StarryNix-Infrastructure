@@ -15,7 +15,7 @@ in
       applications.git = lib.mkIf (customCfg.enable or false) {
         settings = {
           user.name = "Justin Chen";
-          user.email = "42143810+StarryReverie@users.noreply.github.com";
+          user.email = "with.starryreverie@outlook.com";
 
           feature.manyFiles = true;
         };
