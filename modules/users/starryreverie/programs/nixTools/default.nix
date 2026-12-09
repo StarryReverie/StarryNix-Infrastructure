@@ -1,4 +1,5 @@
 {
+
   config,
   lib,
   pkgs,
@@ -16,9 +17,9 @@ in
         pkgs.dix
         pkgs.nil
         pkgs.nix-diff
-        pkgs.nix-output-monitor
         pkgs.nix-tree
         pkgs.pkgsExternal.starrynix-derivations.drvgraph
+        pkgs.rom
       ];
     };
   };
