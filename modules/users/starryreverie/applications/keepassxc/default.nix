@@ -16,7 +16,10 @@ in
 
     preservation.preserveAt."/nix/persistence" = {
       users.starryreverie = {
-        directories = [ ".config/keepassxc" ];
+        directories = [
+          ".config/keepassxc"
+          ".local/state/keepassxc"
+        ];
       };
     };
   };
