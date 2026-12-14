@@ -1,5 +1,16 @@
 { inputs, flakeRoot, ... }@specialArgs:
 injectedModules:
+let
+  module = inputs.nixpkgs.lib.pipe (inputs.ef.lib.loadFeatures (flakeRoot + /modules/features)) [
+    (inputs.ef.lib.runFeatures {
+      enabledFeatures = [
+        "system/core/initrd"
+      ];
+    })
+    inputs.ef.lib.effectsToNixModules
+    (builtins.getAttr "nixos")
+  ];
+in
 inputs.nixpkgs.lib.nixosSystem {
   inherit specialArgs;
 
@@ -19,5 +30,7 @@ inputs.nixpkgs.lib.nixosSystem {
     # Local modules
     (flakeRoot + /modules/nixos-modules.nix)
     (inputs.import-tree.matchNot "([^/]*/)*entry-point.nix" ./.)
+
+    module
   ];
 }
