@@ -12,6 +12,7 @@ let
         "system/core/nix"
         "system/core/nix/path"
         "system/core/nix/substituters"
+        "system/core/user-management"
       ];
     })
     inputs.ef.lib.effectsToNixModules
