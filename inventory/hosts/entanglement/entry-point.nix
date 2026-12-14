@@ -3,9 +3,15 @@ injectedModules:
 let
   module = inputs.nixpkgs.lib.pipe (inputs.ef.lib.loadFeatures (flakeRoot + /modules/features)) [
     (inputs.ef.lib.runFeatures {
+      extraArgs = {
+        inherit flakeRoot inputs;
+      };
       enabledFeatures = [
         "system/core/initrd"
         "system/core/localization"
+        "system/core/nix"
+        "system/core/nix/path"
+        "system/core/nix/substituters"
       ];
     })
     inputs.ef.lib.effectsToNixModules
