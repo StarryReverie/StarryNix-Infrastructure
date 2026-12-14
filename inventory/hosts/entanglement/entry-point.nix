@@ -5,6 +5,7 @@ let
     (inputs.ef.lib.runFeatures {
       enabledFeatures = [
         "system/core/initrd"
+        "system/core/localization"
       ];
     })
     inputs.ef.lib.effectsToNixModules
