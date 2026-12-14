@@ -64,6 +64,33 @@
         "type": "github"
       }
     },
+    "ef": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797096963,
+        "narHash": "sha256-y37ZcOVWjFVq+phHPzhVaB5YEJuLFszPKTq2A7ZKTNw=",
+        "owner": "StarryReverie",
+        "repo": "ef-edsl",
+        "rev": "b8925ed78bd2218050a5ebb53bdff7b2c34f1eb7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "StarryReverie",
+        "ref": "main",
+        "repo": "ef-edsl",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "locked": {
         "lastModified": 1777699697,
@@ -296,6 +323,7 @@
         "crane": "crane",
         "deploy-rs": "deploy-rs",
         "disko": "disko",
+        "ef": "ef",
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",

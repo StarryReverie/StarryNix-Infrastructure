@@ -25,6 +25,19 @@
     };
   };
 
+  inputs.ef = {
+    url = "github:StarryReverie/ef-edsl/main";
+    inputs.flake-parts = {
+      follows = "flake-parts";
+    };
+    inputs.nixpkgs = {
+      follows = "nixpkgs";
+    };
+    inputs.systems = {
+      follows = "systems";
+    };
+  };
+
   inputs.flake-compat = {
     url = "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz";
   };
