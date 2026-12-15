@@ -14,6 +14,7 @@ let
         "system/core/nix/substituters"
         "system/core/user-management"
         "system/filesystem/ephemeral-root"
+        "system/service/ssh"
       ];
     })
     inputs.ef.lib.effectsToNixModules
