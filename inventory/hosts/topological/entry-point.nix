@@ -13,6 +13,7 @@ let
         "system/core/nix/path"
         "system/core/nix/substituters"
         "system/core/user-management"
+        "system/filesystem/ephemeral-root"
       ];
     })
     inputs.ef.lib.effectsToNixModules
