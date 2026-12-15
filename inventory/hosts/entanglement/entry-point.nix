@@ -23,6 +23,7 @@ let
         "system/hardware/network"
         "system/hardware/network/dns"
         "system/hardware/network/dns/proxy"
+        "system/hardware/network/proxy"
         "system/hardware/network/wireless"
         "system/hardware/network/wireless/profiles"
         "system/hardware/sound"
