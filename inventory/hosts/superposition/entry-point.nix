@@ -22,6 +22,7 @@ let
         "system/hardware/graphics/intel"
         "system/hardware/graphics/nvidia"
         "system/hardware/graphics/nvidia/prime-offload"
+        "system/hardware/key-mapper"
         "system/hardware/sound"
         "system/service/ssh"
       ];
