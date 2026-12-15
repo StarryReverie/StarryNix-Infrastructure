@@ -15,6 +15,7 @@ let
         "system/core/user-management"
         "system/filesystem/ephemeral-root"
         "system/filesystem/etc-overlay"
+        "system/hardware/console"
         "system/service/ssh"
       ];
     })
