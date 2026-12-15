@@ -22,9 +22,10 @@ in
 
     networking.firewall.trustedInterfaces = [ "virbr0" ];
 
-    custom.system.services.transparentProxy = {
-      lanInterfaces = [ "virbr0" ];
-    };
+    # FIXME: Extends feature "system/hardware/network/proxy"
+    # custom.system.services.transparentProxy = {
+    #   lanInterfaces = [ "virbr0" ];
+    # };
 
     preservation.preserveAt."/nix/persistence" = {
       directories = [ "/var/lib/libvirt" ];
