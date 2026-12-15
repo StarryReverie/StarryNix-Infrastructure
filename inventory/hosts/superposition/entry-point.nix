@@ -18,6 +18,7 @@ let
         "system/filesystem/fhs-compatibility"
         "system/hardware/bluetooth"
         "system/hardware/console"
+        "system/hardware/cpu-scheduler"
         "system/hardware/sound"
         "system/service/ssh"
       ];

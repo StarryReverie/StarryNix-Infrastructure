@@ -16,6 +16,7 @@ let
         "system/filesystem/ephemeral-root"
         "system/filesystem/etc-overlay"
         "system/hardware/console"
+        "system/hardware/cpu-scheduler"
         "system/service/ssh"
       ];
     })
