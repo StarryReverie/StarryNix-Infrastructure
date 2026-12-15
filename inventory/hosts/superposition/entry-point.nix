@@ -20,6 +20,8 @@ let
         "system/hardware/console"
         "system/hardware/cpu-scheduler"
         "system/hardware/graphics/intel"
+        "system/hardware/graphics/nvidia"
+        "system/hardware/graphics/nvidia/prime-offload"
         "system/hardware/sound"
         "system/service/ssh"
       ];
