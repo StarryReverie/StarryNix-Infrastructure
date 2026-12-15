@@ -24,6 +24,7 @@ let
         "system/hardware/network/wireless"
         "system/hardware/network/wireless/profiles"
         "system/hardware/power-management/eco"
+        "system/hardware/power-management/no-suspend"
         "system/service/ssh"
       ];
     })
