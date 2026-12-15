@@ -14,6 +14,7 @@ let
         "system/core/nix/substituters"
         "system/core/user-management"
         "system/filesystem/ephemeral-root"
+        "system/filesystem/etc-overlay"
         "system/service/ssh"
       ];
     })
