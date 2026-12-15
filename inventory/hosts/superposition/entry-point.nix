@@ -19,6 +19,7 @@ let
         "system/hardware/bluetooth"
         "system/hardware/console"
         "system/hardware/cpu-scheduler"
+        "system/hardware/graphics/intel"
         "system/hardware/sound"
         "system/service/ssh"
       ];

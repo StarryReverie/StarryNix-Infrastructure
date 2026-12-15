@@ -17,8 +17,9 @@ let
         "system/filesystem/etc-overlay"
         "system/filesystem/fhs-compatibility"
         "system/hardware/bluetooth"
-        "system/hardware/sound"
         "system/hardware/cpu-scheduler"
+        "system/hardware/graphics/intel"
+        "system/hardware/sound"
         "system/service/ssh"
       ];
     })
