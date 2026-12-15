@@ -5,11 +5,6 @@
       systemd.network.enable = true;
       networking.useNetworkd = true;
 
-      networking.nameservers = lib.mkDefault [
-        "1.1.1.1"
-        "8.8.8.8"
-      ];
-
       # Partially sourced from configurations in nixpkgs
       systemd.network.networks."99-ethernet-default-dhcp" = {
         # Original configurations are duplicated in case that these settings are not enabled due to

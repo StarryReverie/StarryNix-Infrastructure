@@ -18,6 +18,8 @@ let
         "system/hardware/console"
         "system/hardware/cpu-scheduler"
         "system/hardware/network"
+        "system/hardware/network/dns"
+        "system/hardware/network/dns/proxy"
         "system/hardware/network/wireless"
         "system/hardware/network/wireless/profiles"
         "system/service/ssh"
