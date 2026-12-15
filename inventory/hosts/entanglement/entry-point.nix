@@ -20,6 +20,7 @@ let
         "system/hardware/cpu-scheduler"
         "system/hardware/graphics/intel"
         "system/hardware/key-mapper"
+        "system/hardware/network"
         "system/hardware/sound"
         "system/service/ssh"
       ];

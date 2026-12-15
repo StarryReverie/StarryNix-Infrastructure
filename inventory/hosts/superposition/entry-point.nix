@@ -23,6 +23,7 @@ let
         "system/hardware/graphics/nvidia"
         "system/hardware/graphics/nvidia/prime-offload"
         "system/hardware/key-mapper"
+        "system/hardware/network"
         "system/hardware/sound"
         "system/service/ssh"
       ];
