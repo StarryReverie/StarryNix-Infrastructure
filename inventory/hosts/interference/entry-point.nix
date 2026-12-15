@@ -18,6 +18,8 @@ let
         "system/hardware/console"
         "system/hardware/cpu-scheduler"
         "system/hardware/network"
+        "system/hardware/network/wireless"
+        "system/hardware/network/wireless/profiles"
         "system/service/ssh"
       ];
     })
