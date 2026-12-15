@@ -16,6 +16,7 @@ let
         "system/filesystem/ephemeral-root"
         "system/filesystem/etc-overlay"
         "system/filesystem/fhs-compatibility"
+        "system/hardware/bluetooth"
         "system/hardware/sound"
         "system/service/ssh"
       ];
