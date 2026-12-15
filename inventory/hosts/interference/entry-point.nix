@@ -17,6 +17,7 @@ let
         "system/filesystem/etc-overlay"
         "system/hardware/console"
         "system/hardware/cpu-scheduler"
+        "system/hardware/network"
         "system/service/ssh"
       ];
     })
