@@ -26,6 +26,7 @@ let
         "system/hardware/network/proxy"
         "system/hardware/network/wireless"
         "system/hardware/network/wireless/profiles"
+        "system/hardware/power-management/eco"
         "system/hardware/sound"
         "system/service/ssh"
       ];
