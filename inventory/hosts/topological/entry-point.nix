@@ -17,6 +17,7 @@ let
         "system/filesystem/etc-overlay"
         "system/hardware/console"
         "system/hardware/cpu-scheduler"
+        "system/hardware/memory/zram-swap"
         "system/hardware/network"
         "system/hardware/network/dns"
         "system/hardware/network/proxy"
