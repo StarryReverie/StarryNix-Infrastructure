@@ -32,6 +32,7 @@ let
         "system/security/ban"
         "system/security/escalation"
         "system/security/keyring"
+        "system/service/selector4nix"
         "system/service/ssh"
       ];
     })
