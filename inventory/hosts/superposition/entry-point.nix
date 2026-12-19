@@ -38,6 +38,7 @@ let
         "system/service/selector4nix"
         "system/service/ssh"
         "system/service/ssh/agent"
+        "system/service/tailscale"
       ];
     })
     inputs.ef.lib.effectsToNixModules
