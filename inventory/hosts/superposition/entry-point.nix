@@ -37,6 +37,7 @@ let
         "system/security/keyring"
         "system/service/selector4nix"
         "system/service/ssh"
+        "system/service/ssh/agent"
       ];
     })
     inputs.ef.lib.effectsToNixModules
