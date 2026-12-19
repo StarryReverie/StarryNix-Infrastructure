@@ -32,6 +32,7 @@ let
         "system/hardware/network/wireless/profiles"
         "system/hardware/power-management/eco"
         "system/hardware/sound"
+        "system/security/keyring"
         "system/service/ssh"
       ];
     })
