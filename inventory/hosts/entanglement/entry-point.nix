@@ -20,6 +20,7 @@ let
         "system/hardware/cpu-scheduler"
         "system/hardware/graphics/intel"
         "system/hardware/key-mapper"
+        "system/hardware/memory/oom-management"
         "system/hardware/memory/zram-swap"
         "system/hardware/network"
         "system/hardware/network/dns"
