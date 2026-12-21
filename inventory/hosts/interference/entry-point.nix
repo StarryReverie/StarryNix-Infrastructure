@@ -30,6 +30,7 @@ let
         "system/security/ban"
         "system/security/escalation"
         "system/security/keyring"
+        "system/security/pam"
         "system/service/selector4nix"
         "system/service/ssh"
         "system/service/tailscale"
