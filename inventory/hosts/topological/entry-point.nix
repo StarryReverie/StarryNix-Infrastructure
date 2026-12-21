@@ -26,6 +26,7 @@ let
         "system/hardware/network/wireless/profiles"
         "system/hardware/power-management/eco"
         "system/hardware/power-management/no-suspend"
+        "system/program/zsh"
         "system/security/ban"
         "system/security/escalation"
         "system/security/keyring"

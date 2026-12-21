@@ -35,6 +35,7 @@ let
         "system/program/firefox"
         "system/program/nautilus"
         "system/program/steam"
+        "system/program/zsh"
         "system/security/ban"
         "system/security/escalation"
         "system/security/keyring"

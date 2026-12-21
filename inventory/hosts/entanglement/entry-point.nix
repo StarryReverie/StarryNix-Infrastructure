@@ -31,6 +31,7 @@ let
         "system/hardware/sound"
         "system/program/firefox"
         "system/program/nautilus"
+        "system/program/zsh"
         "system/security/ban"
         "system/security/escalation"
         "system/security/keyring"
