@@ -15,6 +15,7 @@ let
         "system/core/user-management"
         "system/desktop/font"
         "system/desktop/manager"
+        "system/desktop/manager/niri"
         "system/filesystem/ephemeral-root"
         "system/filesystem/etc-overlay"
         "system/filesystem/fhs-compatibility"
