@@ -33,6 +33,7 @@ let
         "system/hardware/power-management/eco"
         "system/hardware/sound"
         "system/program/firefox"
+        "system/program/steam"
         "system/security/ban"
         "system/security/escalation"
         "system/security/keyring"
