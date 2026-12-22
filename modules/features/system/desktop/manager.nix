@@ -1,5 +1,9 @@
 { lib, efLib, ... }:
 {
+  requires = [
+    (efLib.useExplicitly "system/desktop/dconf")
+  ];
+
   computation = { requisites, extensions, ... }: {
     effects."nixos" = { config, pkgs, ... }: {
       # `maid-activation.service` finishes before `graphical-session-pre.target`,

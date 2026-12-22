@@ -13,6 +13,7 @@ let
         "system/core/nix/path"
         "system/core/nix/substituters"
         "system/core/user-management"
+        "system/desktop/dconf"
         "system/desktop/font"
         "system/desktop/login-manager/ly"
         "system/desktop/manager"
