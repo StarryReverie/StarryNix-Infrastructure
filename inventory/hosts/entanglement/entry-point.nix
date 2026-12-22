@@ -41,6 +41,7 @@ let
         "system/security/escalation"
         "system/security/keyring"
         "system/security/pam"
+        "system/service/libvirt"
         "system/service/selector4nix"
         "system/service/ssh"
         "system/service/ssh/agent"
