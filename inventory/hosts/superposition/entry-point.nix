@@ -46,6 +46,7 @@ let
         "system/security/keyring"
         "system/security/pam"
         "system/service/libvirt"
+        "system/service/oci-container"
         "system/service/selector4nix"
         "system/service/ssh"
         "system/service/ssh/agent"

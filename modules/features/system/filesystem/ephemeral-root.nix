@@ -48,6 +48,7 @@
           "/var/cache"
           "/var/db/sudo"
           "/var/lib/lastlog"
+          "/var/lib/machines"
           "/var/lib/systemd/coredump"
           "/var/lib/systemd/rfkill"
           "/var/lib/systemd/timers"
