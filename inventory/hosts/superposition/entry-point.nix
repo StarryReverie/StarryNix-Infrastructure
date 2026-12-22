@@ -37,6 +37,7 @@ let
         "system/hardware/network/wireless/profiles"
         "system/hardware/power-management/eco"
         "system/hardware/sound"
+        "system/program/distrobox"
         "system/program/firefox"
         "system/program/nautilus"
         "system/program/steam"
