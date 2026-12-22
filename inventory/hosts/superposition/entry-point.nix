@@ -14,6 +14,7 @@ let
         "system/core/nix/substituters"
         "system/core/user-management"
         "system/desktop/font"
+        "system/desktop/login-manager/ly"
         "system/desktop/manager"
         "system/desktop/manager/niri"
         "system/filesystem/ephemeral-root"
