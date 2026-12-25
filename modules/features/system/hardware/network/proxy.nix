@@ -8,9 +8,58 @@
     "system/filesystem/ephemeral-root"
   ];
 
-  schemas.extensions.allowedLanInterfaces = lib.mkOption {
+  schemas.extensions.excludedLanInterfaces = lib.mkOption {
     type = lib.types.listOf lib.types.str;
-    description = "LAN Network interfaces that are allowed to be managed by the proxy.";
+    description = "LAN Network interfaces that are not managed by the proxy.";
+    default = [ ];
+  };
+
+  schemas.extensions.excludedAddressRanges = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    description = "Address ranges in CIDR that are not routed by the proxy.";
+    default = [ ];
+  };
+
+  schemas.extensions.rules = lib.mkOption {
+    type = lib.types.listOf (
+      lib.types.submodule {
+        options.type = lib.mkOption {
+          type = lib.types.str;
+          description = "Type of the rule entry, e.g. `PROCESS-NAME`, `IP-CIDR`, `DST-PORT`";
+        };
+        options.pattern = lib.mkOption {
+          type = lib.types.str;
+          description = "Pattern of the rule entry";
+        };
+        options.action = lib.mkOption {
+          type = lib.types.str;
+          description = "Destination proxy group";
+        };
+        options.noResolve = lib.mkOption {
+          type = lib.types.bool;
+          description = "Whether to skip DNS query for the matched traffic";
+          default = false;
+        };
+      }
+    );
+    description = "Clash style routing rules (`rules`)";
+    default = [ ];
+  };
+
+  schemas.extensions.dnsRules = lib.mkOption {
+    type = lib.types.listOf (
+      lib.types.submodule {
+        options.pattern = lib.mkOption {
+          type = lib.types.str;
+          description = "Pattern of the rule entry";
+        };
+        options.destinations = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          description = "Servers used for the matched DNS query traffic";
+        };
+      }
+    );
+    description = "Clash style DNS routing rules (`dns.nameserver-policy`)";
     default = [ ];
   };
 
@@ -46,6 +95,9 @@
               (lib.lists.map (line: (lib.strings.replicate n "  ") + line))
               (lib.strings.concatStringsSep "\n")
             ];
+
+          toListEntry = entry: "- \"${entry}\"";
+          toListStr = lib.strings.concatMapStringsSep "\n" toListEntry;
         in
         {
           secrets = lib.attrsets.foldAttrs lib.attrsets.recursiveUpdate { } (
@@ -70,10 +122,15 @@
               device: mihomo
               auto-route: true
               auto-detect-interface: true
+              strict-route: false
               dns-hijack:
                 - any:53
                 - tcp://any:53
               mtu: 1500
+              exclude-interface:
+            ${addIndentation 2 (toListStr extensions.excludedLanInterfaces)}
+              route-exclude-address:
+            ${addIndentation 2 (toListStr extensions.excludedAddressRanges)}
 
             dns:
               enable: true
@@ -86,7 +143,15 @@
               proxy-server-nameserver:
                 - https://doh.pub/dns-query
                 - https://dns.alidns.com/dns-query
+              nameserver-policy:
+            ${addIndentation 2 (
+              lib.strings.concatMapStringsSep "\n" (entry: ''
+                "${entry.pattern}":
+                ${addIndentation 1 (toListStr entry.destinations)}
+              '') extensions.dnsRules
+            )}
               enhanced-mode: redir-host
+              respect-rules: true
               listen: 127.0.0.1:1053
 
             sniffer:
@@ -113,25 +178,22 @@
 
             proxy-providers:
             ${addIndentation 1 (
-              lib.pipe providers [
-                (lib.lists.map (provider: ''
-                  ${provider}:
-                    type: http
-                    url: ${config.vaultix.placeholder."mihomo-subscription-${provider}"}
-                    interval: 7200
-                    path: ./${provider}-nodes.yaml
-                    override:
-                      additional-prefix: "[${provider}] "
-                    health-check:
-                      enable: true
-                      url: https://www.gstatic.com/generate_204
-                      interval: 300
-                      timeout: 5000
-                      lazy: true
-                      expected-status: 204
-                ''))
-                (lib.strings.concatStringsSep "\n")
-              ]
+              lib.strings.concatMapStringsSep "\n" (provider: ''
+                ${provider}:
+                  type: http
+                  url: ${config.vaultix.placeholder."mihomo-subscription-${provider}"}
+                  interval: 7200
+                  path: ./${provider}-nodes.yaml
+                  override:
+                    additional-prefix: "[${provider}] "
+                  health-check:
+                    enable: true
+                    url: https://www.gstatic.com/generate_204
+                    interval: 300
+                    timeout: 5000
+                    lazy: true
+                    expected-status: 204
+              '') providers
             )}
 
             proxy-groups:
@@ -140,26 +202,25 @@
                 proxies:
                   - AUTO
                 use:
-            ${addIndentation 3 (
-              lib.pipe providers [
-                (lib.lists.map (provider: "- ${provider}"))
-                (lib.strings.concatStringsSep "\n")
-              ]
-            )}
+            ${addIndentation 3 (toListStr providers)}
               - name: AUTO
                 type: url-test
                 use:
-            ${addIndentation 3 (
-              lib.pipe providers [
-                (lib.lists.map (provider: "- ${provider}"))
-                (lib.strings.concatStringsSep "\n")
-              ]
-            )}
+            ${addIndentation 3 (toListStr providers)}
                 url: http://www.gstatic.com/generate_204
                 interval: 300
                 tolerance: 50
 
             rules:
+            ${addIndentation 1 (
+              lib.strings.concatMapStringsSep "\n" (
+                entry:
+                if entry.noResolve then
+                  "- ${entry.type},${entry.pattern},${entry.action},no-resolve"
+                else
+                  "- ${entry.type},${entry.pattern},${entry.action}"
+              ) extensions.rules
+            )}
               - GEOSITE,private,DIRECT
               - GEOSITE,cn,DIRECT
               - GEOIP,private,DIRECT,no-resolve
