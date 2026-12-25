@@ -27,14 +27,17 @@
           type = lib.types.str;
           description = "Type of the rule entry, e.g. `PROCESS-NAME`, `IP-CIDR`, `DST-PORT`";
         };
+
         options.pattern = lib.mkOption {
           type = lib.types.str;
           description = "Pattern of the rule entry";
         };
+
         options.action = lib.mkOption {
           type = lib.types.str;
           description = "Destination proxy group";
         };
+
         options.noResolve = lib.mkOption {
           type = lib.types.bool;
           description = "Whether to skip DNS query for the matched traffic";
@@ -53,6 +56,7 @@
           type = lib.types.str;
           description = "Pattern of the rule entry";
         };
+
         options.destinations = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           description = "Servers used for the matched DNS query traffic";
@@ -124,7 +128,6 @@
               auto-detect-interface: true
               strict-route: false
               dns-hijack:
-                - any:53
                 - tcp://any:53
               mtu: 1500
               exclude-interface:
@@ -136,7 +139,11 @@
               enable: true
               ipv6: true
               default-nameserver:
+                - 1.1.1.1
                 - 8.8.8.8
+                - 9.9.9.9
+                - 223.5.5.5
+                - 119.29.29.29
               nameserver:
                 - https://doh.pub/dns-query
                 - https://dns.alidns.com/dns-query
@@ -222,10 +229,10 @@
               ) extensions.rules
             )}
               - GEOSITE,private,DIRECT
-              - GEOSITE,cn,DIRECT
               - GEOIP,private,DIRECT,no-resolve
-              - GEOIP,CN,DIRECT,no-resolve
-              - MATCH,PROXY
+              - GEOSITE,geolocation-!cn,PROXY
+              - GEOIP,!cn,PROXY
+              - MATCH,DIRECT
           '';
         };
     };
