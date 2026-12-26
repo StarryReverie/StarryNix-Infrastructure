@@ -85,6 +85,7 @@ let
         "program/osu-lazer"
         "program/prismlauncher"
         "program/ripgrep"
+        "program/rufin"
         "program/sable"
         "program/stinkpot"
         "program/text-tools"

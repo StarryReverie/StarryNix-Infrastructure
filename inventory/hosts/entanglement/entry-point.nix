@@ -73,6 +73,7 @@ let
         "program/nautilus"
         "program/nix-tools"
         "program/ripgrep"
+        "program/rufin"
         "program/sable"
         "program/stinkpot"
         "program/text-tools"
