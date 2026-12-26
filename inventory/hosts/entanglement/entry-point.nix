@@ -70,6 +70,7 @@ let
         "program/htop"
         "program/lazygit"
         "program/mpv"
+        "program/nautilus"
         "program/nix-tools"
         "program/ripgrep"
         "program/sable"

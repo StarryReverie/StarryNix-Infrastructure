@@ -80,6 +80,7 @@ let
         "program/lazygit"
         "program/lx-music"
         "program/mpv"
+        "program/nautilus"
         "program/nix-tools"
         "program/ripgrep"
         "program/sable"
