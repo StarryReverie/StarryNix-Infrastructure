@@ -70,6 +70,7 @@ let
         "program/lazygit"
         "program/nix-tools"
         "program/ripgrep"
+        "program/sable"
         "program/stinkpot"
         "program/text-tools"
         "program/yazi"
