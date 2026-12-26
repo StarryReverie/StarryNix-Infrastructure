@@ -57,6 +57,7 @@ let
         "program/yazi"
         "program/zellij"
         "program/zoxide"
+        "security/password"
       ]);
     })
     inputs.ef.lib.effectsToNixModules

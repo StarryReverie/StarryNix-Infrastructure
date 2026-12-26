@@ -48,6 +48,7 @@ let
         "program/ripgrep"
         "program/stinkpot"
         "program/zoxide"
+        "security/password"
       ]);
     })
     inputs.ef.lib.effectsToNixModules
