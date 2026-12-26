@@ -37,7 +37,12 @@ let
       ]
       ++ (builtins.map (name: "user/starryreverie/${name}") [
         "core/shell"
+        "core/shell/zsh"
         "filesystem/ephemeral-root"
+        "program/eza"
+        "program/git"
+        "program/stinkpot"
+        "program/zoxide"
       ]);
     })
     inputs.ef.lib.effectsToNixModules
