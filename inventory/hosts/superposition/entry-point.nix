@@ -83,6 +83,7 @@ let
         "program/zed"
         "program/zellij"
         "program/zoxide"
+        "security/keyring"
       ]);
     })
     inputs.ef.lib.effectsToNixModules
