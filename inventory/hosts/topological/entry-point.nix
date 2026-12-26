@@ -51,6 +51,7 @@ let
         "program/fzf"
         "program/git"
         "program/helix"
+        "program/htop"
         "program/lazygit"
         "program/ripgrep"
         "program/stinkpot"

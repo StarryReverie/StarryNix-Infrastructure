@@ -67,6 +67,7 @@ let
         "program/git"
         "program/glow"
         "program/helix"
+        "program/htop"
         "program/lazygit"
         "program/nix-tools"
         "program/ripgrep"
