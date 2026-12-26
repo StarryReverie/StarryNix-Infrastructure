@@ -65,6 +65,7 @@ let
         "program/fd"
         "program/fzf"
         "program/git"
+        "program/glow"
         "program/helix"
         "program/lazygit"
         "program/stinkpot"
