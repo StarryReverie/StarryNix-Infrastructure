@@ -88,6 +88,7 @@ let
         "program/rufin"
         "program/sable"
         "program/stinkpot"
+        "program/telegram"
         "program/text-tools"
         "program/yazi"
         "program/zed"
