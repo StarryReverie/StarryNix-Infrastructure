@@ -5,10 +5,19 @@
   ];
 
   extends = [
+    "core/xdg/mime-apps"
     "filesystem/ephemeral-root"
   ];
 
   computation = { requisites, extensions, ... }: {
+    extensions."core/xdg/mime-apps" = {
+      added = {
+        "x-scheme-handler/matrix" = [
+          "crychic.moe.desktop"
+        ];
+      };
+    };
+
     extensions."filesystem/ephemeral-root" = {
       userPersistence = {
         directories = [
