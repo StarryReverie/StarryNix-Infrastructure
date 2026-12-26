@@ -75,6 +75,7 @@ let
         "program/glow"
         "program/helix"
         "program/lazygit"
+        "program/nix-tools"
         "program/stinkpot"
         "program/yazi"
         "program/zed"
