@@ -28,9 +28,6 @@
       htop.enable = true;
       zsh.enable = true;
     };
-    core = {
-      environment.enable = true;
-    };
     programs = {
       bat.enable = true;
       eza.enable = true;

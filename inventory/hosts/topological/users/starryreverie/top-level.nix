@@ -32,9 +32,7 @@
       zsh.enable = true;
     };
     core = {
-      environment.enable = true;
       ephemeralRootfs.enable = true;
-      xdg.enable = true;
     };
     hardware = {
       wireless.enable = true;

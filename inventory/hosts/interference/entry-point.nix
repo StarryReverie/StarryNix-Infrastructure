@@ -36,11 +36,13 @@ let
         "system/service/tailscale"
       ]
       ++ (builtins.map (name: "user/starryreverie/${name}") [
+        "core/environment"
         "core/shell"
         "core/shell/zsh"
         "filesystem/ephemeral-root"
         "program/eza"
         "program/git"
+        "program/helix"
         "program/stinkpot"
         "program/zoxide"
       ]);

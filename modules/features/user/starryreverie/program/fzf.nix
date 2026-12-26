@@ -2,6 +2,7 @@
 {
   extends = [
     "core/shell"
+    "core/environment"
   ];
 
   computation = { requisites, extensions, ... }: {
@@ -20,7 +21,18 @@
       '';
     };
 
-    # TODO: Move FZF environment variables to `core/environment` feature once migrated.
+    extensions."core/environment" = {
+      anySessions = {
+        "FZF_DEFAULT_OPTS" = lib.strings.concatStringsSep " " [
+          "--ansi"
+          "--reverse"
+          "--scroll-off=5"
+          "--cycle"
+        ];
+        "FZF_DEFAULT_COMMAND" = "fd --color=always .";
+      };
+    };
+
     effects."nixos" = { config, pkgs, ... }: {
       users.users."starryreverie".maid = {
         packages = [ pkgs.fzf ];
