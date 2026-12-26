@@ -40,6 +40,7 @@ let
         "core/shell"
         "core/shell/zsh"
         "core/xdg"
+        "core/xdg/user-directories"
         "filesystem/ephemeral-root"
         "program/difftastic"
         "program/direnv"
