@@ -48,6 +48,7 @@ let
         "system/service/tailscale"
       ]
       ++ (builtins.map (name: "user/starryreverie/${name}") [
+        "core/shell"
         "filesystem/ephemeral-root"
         "program/crychic"
       ]);
