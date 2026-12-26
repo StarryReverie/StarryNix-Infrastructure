@@ -53,7 +53,10 @@ let
         "system/service/ssh"
         "system/service/ssh/agent"
         "system/service/tailscale"
-      ];
+      ]
+      ++ (builtins.map (name: "user/starryreverie/${name}") [
+        "filesystem/ephemeral-root"
+      ]);
     })
     inputs.ef.lib.effectsToNixModules
     (builtins.getAttr "nixos")
