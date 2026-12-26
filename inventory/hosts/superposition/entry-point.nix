@@ -82,6 +82,7 @@ let
         "program/mpv"
         "program/nautilus"
         "program/nix-tools"
+        "program/opencode"
         "program/osu-lazer"
         "program/prismlauncher"
         "program/qq"
