@@ -68,6 +68,7 @@ let
         "program/crychic"
         "program/difftastic"
         "program/direnv"
+        "program/easyeffects"
         "program/eza"
         "program/fastfetch"
         "program/fd"
