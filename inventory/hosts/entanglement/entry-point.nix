@@ -79,6 +79,7 @@ let
         "program/stinkpot"
         "program/telegram"
         "program/text-tools"
+        "program/vscode"
         "program/yazi"
         "program/zed"
         "program/zellij"
