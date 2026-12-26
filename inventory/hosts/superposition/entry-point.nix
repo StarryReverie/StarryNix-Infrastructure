@@ -76,6 +76,7 @@ let
         "program/helix"
         "program/lazygit"
         "program/nix-tools"
+        "program/ripgrep"
         "program/stinkpot"
         "program/yazi"
         "program/zed"

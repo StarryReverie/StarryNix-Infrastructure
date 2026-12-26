@@ -45,6 +45,7 @@ let
         "program/fd"
         "program/git"
         "program/helix"
+        "program/ripgrep"
         "program/stinkpot"
         "program/zoxide"
       ]);

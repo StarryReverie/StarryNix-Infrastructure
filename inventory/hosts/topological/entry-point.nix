@@ -52,6 +52,7 @@ let
         "program/git"
         "program/helix"
         "program/lazygit"
+        "program/ripgrep"
         "program/stinkpot"
         "program/yazi"
         "program/zellij"
