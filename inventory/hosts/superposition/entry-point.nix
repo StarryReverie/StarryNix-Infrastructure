@@ -96,6 +96,7 @@ let
         "program/yazi"
         "program/zed"
         "program/zellij"
+        "program/zotero"
         "program/zoxide"
         "security/keyring"
       ]);
