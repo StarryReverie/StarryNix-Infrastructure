@@ -47,6 +47,7 @@ let
         "program/direnv"
         "program/eza"
         "program/fastfetch"
+        "program/fd"
         "program/fzf"
         "program/git"
         "program/helix"

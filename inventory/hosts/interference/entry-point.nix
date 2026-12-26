@@ -42,6 +42,7 @@ let
         "filesystem/ephemeral-root"
         "program/bat"
         "program/eza"
+        "program/fd"
         "program/git"
         "program/helix"
         "program/stinkpot"
