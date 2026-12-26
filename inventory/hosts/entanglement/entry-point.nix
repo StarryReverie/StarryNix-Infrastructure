@@ -48,8 +48,22 @@ let
         "system/service/tailscale"
       ]
       ++ (builtins.map (name: "user/starryreverie/${name}") [
+        "core/shell"
+        "core/shell/zsh"
         "filesystem/ephemeral-root"
         "program/crychic"
+        "program/difftastic"
+        "program/direnv"
+        "program/eza"
+        "program/fastfetch"
+        "program/fzf"
+        "program/git"
+        "program/lazygit"
+        "program/stinkpot"
+        "program/yazi"
+        "program/zed"
+        "program/zellij"
+        "program/zoxide"
       ]);
     })
     inputs.ef.lib.effectsToNixModules
