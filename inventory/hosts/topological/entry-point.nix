@@ -42,6 +42,7 @@ let
         "core/xdg/mime-apps"
         "core/xdg/user-directories"
         "filesystem/ephemeral-root"
+        "program/bat"
         "program/difftastic"
         "program/direnv"
         "program/eza"

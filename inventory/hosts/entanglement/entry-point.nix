@@ -56,6 +56,7 @@ let
         "desktop/theme/gtk"
         "desktop/theme/qt"
         "filesystem/ephemeral-root"
+        "program/bat"
         "program/crychic"
         "program/difftastic"
         "program/direnv"

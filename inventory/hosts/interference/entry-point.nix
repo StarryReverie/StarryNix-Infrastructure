@@ -40,6 +40,7 @@ let
         "core/shell"
         "core/shell/zsh"
         "filesystem/ephemeral-root"
+        "program/bat"
         "program/eza"
         "program/git"
         "program/helix"
