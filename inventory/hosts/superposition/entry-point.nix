@@ -82,6 +82,7 @@ let
         "program/mpv"
         "program/nautilus"
         "program/nix-tools"
+        "program/osu-lazer"
         "program/ripgrep"
         "program/sable"
         "program/stinkpot"
