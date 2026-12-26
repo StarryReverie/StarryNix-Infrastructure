@@ -78,6 +78,7 @@ let
         "program/helix"
         "program/htop"
         "program/lazygit"
+        "program/lx-music"
         "program/nix-tools"
         "program/ripgrep"
         "program/sable"
