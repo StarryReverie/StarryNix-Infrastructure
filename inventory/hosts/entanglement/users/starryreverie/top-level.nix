@@ -45,9 +45,7 @@
       zsh.enable = true;
     };
     core = {
-      environment.enable = true;
       ephemeralRootfs.enable = true;
-      xdg.enable = true;
     };
     desktop = {
       clipboard.enable = true;

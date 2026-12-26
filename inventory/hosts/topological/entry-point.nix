@@ -36,8 +36,10 @@ let
         "system/service/tailscale"
       ]
       ++ (builtins.map (name: "user/starryreverie/${name}") [
+        "core/environment"
         "core/shell"
         "core/shell/zsh"
+        "core/xdg"
         "filesystem/ephemeral-root"
         "program/difftastic"
         "program/direnv"
@@ -45,6 +47,7 @@ let
         "program/fastfetch"
         "program/fzf"
         "program/git"
+        "program/helix"
         "program/lazygit"
         "program/stinkpot"
         "program/yazi"
