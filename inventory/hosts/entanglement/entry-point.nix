@@ -72,6 +72,7 @@ let
         "program/mpv"
         "program/nautilus"
         "program/nix-tools"
+        "program/qq"
         "program/ripgrep"
         "program/rufin"
         "program/sable"

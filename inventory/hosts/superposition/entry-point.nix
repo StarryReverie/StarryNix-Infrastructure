@@ -84,6 +84,7 @@ let
         "program/nix-tools"
         "program/osu-lazer"
         "program/prismlauncher"
+        "program/qq"
         "program/ripgrep"
         "program/rufin"
         "program/sable"
