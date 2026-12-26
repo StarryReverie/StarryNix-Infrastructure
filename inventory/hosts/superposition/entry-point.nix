@@ -83,6 +83,7 @@ let
         "program/nautilus"
         "program/nix-tools"
         "program/osu-lazer"
+        "program/prismlauncher"
         "program/ripgrep"
         "program/sable"
         "program/stinkpot"
