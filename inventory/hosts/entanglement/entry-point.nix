@@ -69,6 +69,7 @@ let
         "program/helix"
         "program/htop"
         "program/lazygit"
+        "program/mpv"
         "program/nix-tools"
         "program/ripgrep"
         "program/sable"

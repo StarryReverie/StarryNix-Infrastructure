@@ -79,6 +79,7 @@ let
         "program/htop"
         "program/lazygit"
         "program/lx-music"
+        "program/mpv"
         "program/nix-tools"
         "program/ripgrep"
         "program/sable"
