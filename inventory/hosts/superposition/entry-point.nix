@@ -58,7 +58,7 @@ let
         "core/environment"
         "core/shell"
         "core/shell/zsh"
-        "core/xdg"
+        "core/xdg/mime-apps"
         "core/xdg/user-directories"
         "desktop/theme/gtk"
         "desktop/theme/qt"

@@ -2,6 +2,7 @@
 {
   extends = [
     "core/shell"
+    "core/xdg/mime-apps"
     "filesystem/ephemeral-root"
   ];
 
@@ -9,6 +10,16 @@
     extensions."core/shell" = {
       aliases = {
         "z" = "zeditor";
+      };
+    };
+
+    extensions."core/xdg/mime-apps" = {
+      default = {
+        "text/plain" = "dev.zed.Zed.desktop";
+        "text/markdown" = "dev.zed.Zed.desktop";
+        "text/x-markdown" = "dev.zed.Zed.desktop";
+        "text/css" = "dev.zed.Zed.desktop";
+        "text/csv" = "dev.zed.Zed.desktop";
       };
     };
 

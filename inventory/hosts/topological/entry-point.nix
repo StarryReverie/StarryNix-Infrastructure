@@ -39,7 +39,7 @@ let
         "core/environment"
         "core/shell"
         "core/shell/zsh"
-        "core/xdg"
+        "core/xdg/mime-apps"
         "core/xdg/user-directories"
         "filesystem/ephemeral-root"
         "program/difftastic"

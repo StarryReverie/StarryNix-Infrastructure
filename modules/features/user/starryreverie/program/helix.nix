@@ -2,6 +2,7 @@
 {
   extends = [
     "core/environment"
+    "core/xdg/mime-apps"
   ];
 
   computation = { requisites, extensions, ... }: {
@@ -9,6 +10,17 @@
       anySessions = {
         "EDITOR" = "hx";
         "VISUAL" = "hx";
+      };
+    };
+
+    extensions."core/xdg/mime-apps" = {
+      added = {
+        "text/plain" = [
+          "Helix.desktop"
+        ];
+        "text/markdown" = [
+          "Helix.desktop"
+        ];
       };
     };
 
