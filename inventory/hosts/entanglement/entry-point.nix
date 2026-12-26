@@ -71,6 +71,7 @@ let
         "program/nix-tools"
         "program/ripgrep"
         "program/stinkpot"
+        "program/text-tools"
         "program/yazi"
         "program/zed"
         "program/zellij"
