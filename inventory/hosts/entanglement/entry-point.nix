@@ -49,6 +49,7 @@ let
       ]
       ++ (builtins.map (name: "user/starryreverie/${name}") [
         "filesystem/ephemeral-root"
+        "program/crychic"
       ]);
     })
     inputs.ef.lib.effectsToNixModules
