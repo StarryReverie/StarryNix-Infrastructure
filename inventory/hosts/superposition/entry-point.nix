@@ -64,6 +64,7 @@ let
         "desktop/theme/qt"
         "filesystem/ephemeral-root"
         "program/bat"
+        "program/cava"
         "program/crychic"
         "program/difftastic"
         "program/direnv"
