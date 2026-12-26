@@ -1,5 +1,9 @@
 { lib, efLib, ... }:
 {
+  requires = [
+    (efLib.useExplicitly "security/keyring")
+  ];
+
   extends = [
     "filesystem/ephemeral-root"
   ];
