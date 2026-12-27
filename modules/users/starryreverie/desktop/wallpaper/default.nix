@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -14,8 +15,9 @@ in
       desktop.wallpaper = lib.mkIf (customCfg.enable or false) {
         wallpaperPath =
           let
-            resourcesPkgs = pkgs.pkgsExternal.starrynix-resources;
-            wallpaperPackage = resourcesPkgs.wallpaperPackages.anime-girls;
+            nurInput = inputs.starrynix-resources;
+            system = pkgs.stdenvNoCC.hostPlatform.system;
+            wallpaperPackage = nurInput.legacyPackages.${system}.wallpaperPackages.anime-girls;
             wallpaperPath = "${wallpaperPackage.wallpaperDir}/haowallpaper-17799466375433600.jpg";
           in
           wallpaperPath;

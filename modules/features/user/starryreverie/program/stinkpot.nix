@@ -1,4 +1,9 @@
-{ lib, efLib, ... }:
+{
+  lib,
+  efLib,
+  extraArgs,
+  ...
+}:
 {
   extends = [
     "core/shell"
@@ -26,7 +31,14 @@
 
     effects."nixos" = { config, pkgs, ... }: {
       users.users."starryreverie".maid = {
-        packages = [ pkgs.pkgsExternal.starrynix-derivations.stinkpot ];
+        packages =
+          let
+            nurInput = extraArgs.inputs.starrynix-derivations;
+            system = pkgs.stdenvNoCC.hostPlatform.system;
+          in
+          [
+            nurInput.legacyPackages.${system}.stinkpot
+          ];
       };
     };
   };

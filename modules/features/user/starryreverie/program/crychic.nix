@@ -1,4 +1,9 @@
-{ lib, efLib, ... }:
+{
+  lib,
+  efLib,
+  extraArgs,
+  ...
+}:
 {
   requires = [
     (efLib.useExplicitly "security/keyring")
@@ -29,7 +34,14 @@
 
     effects."nixos" = { config, pkgs, ... }: {
       users.users."starryreverie".maid = {
-        packages = [ pkgs.pkgsExternal.starrynix-derivations.crychic ];
+        packages =
+          let
+            nurInput = extraArgs.inputs.starrynix-derivations;
+            system = pkgs.stdenvNoCC.hostPlatform.system;
+          in
+          [
+            nurInput.legacyPackages.${system}.crychic
+          ];
       };
     };
   };

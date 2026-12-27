@@ -1,4 +1,9 @@
-{ lib, efLib, ... }:
+{
+  lib,
+  efLib,
+  extraArgs,
+  ...
+}:
 {
   extends = [
     "core/xdg/mime-apps"
@@ -24,9 +29,14 @@
 
     effects."nixos" = { config, pkgs, ... }: {
       users.users."starryreverie".maid = {
-        packages = [
-          pkgs.pkgsExternal.starrynix-derivations.patchedPackages.cinny-desktop
-        ];
+        packages =
+          let
+            nurInput = extraArgs.inputs.starrynix-derivations;
+            system = pkgs.stdenvNoCC.hostPlatform.system;
+          in
+          [
+            nurInput.legacyPackages.${system}.cinny-desktop
+          ];
       };
     };
   };

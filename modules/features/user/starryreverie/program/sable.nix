@@ -1,4 +1,9 @@
-{ lib, efLib, ... }:
+{
+  lib,
+  efLib,
+  extraArgs,
+  ...
+}:
 {
   requires = [
     (efLib.useExplicitly "security/keyring")
@@ -29,23 +34,29 @@
 
     effects."nixos" = { config, pkgs, ... }: {
       users.users."starryreverie".maid = {
-        packages = [
-          (pkgs.runCommandLocal "sable-desktop" { meta.mainProgram = "sable"; } ''
-            mkdir -p $out/bin
+        packages =
+          let
+            nurInput = extraArgs.inputs.starrynix-derivations;
+            system = pkgs.stdenvNoCC.hostPlatform.system;
+            sable-desktop = nurInput.legacyPackages.${system}.sable-desktop;
+          in
+          [
+            (pkgs.runCommandLocal "sable-desktop" { meta.mainProgram = "sable"; } ''
+              mkdir -p $out/bin
 
-            ln -s ${pkgs.writeShellScript "sable" ''
-              sable_data_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/moe.sable.client.electron"
-              mkdir -p "$sable_data_dir"
+              ln -s ${pkgs.writeShellScript "sable" ''
+                sable_data_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/moe.sable.client.electron"
+                mkdir -p "$sable_data_dir"
 
-              exec ${lib.getExe pkgs.bubblewrap} \
-                --dev-bind / / \
-                --bind "$sable_data_dir" "''${XDG_DATA_HOME:-$HOME/.local/share}" \
-                -- ${lib.getExe pkgs.pkgsExternal.starrynix-derivations.sable-desktop} --disable-gpu ''${@}
-            ''} $out/bin/sable
+                exec ${lib.getExe pkgs.bubblewrap} \
+                  --dev-bind / / \
+                  --bind "$sable_data_dir" "''${XDG_DATA_HOME:-$HOME/.local/share}" \
+                  -- ${lib.getExe sable-desktop} --disable-gpu ''${@}
+              ''} $out/bin/sable
 
-            ln -s ${pkgs.pkgsExternal.starrynix-derivations.sable-desktop}/share $out/share
-          '')
-        ];
+              ln -s ${sable-desktop}/share $out/share
+            '')
+          ];
       };
     };
   };

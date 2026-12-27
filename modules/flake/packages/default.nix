@@ -16,24 +16,6 @@ in
 
         overlays = (nixpkgs-lib.attrsets.attrValues config.flake.overlays) ++ [
           (final: prev: {
-            pkgsExternal =
-              let
-                mkPackageSet =
-                  flake:
-                  if flake.legacyPackages.${system} or { } != { } then
-                    flake.legacyPackages.${system}
-                  else
-                    flake.packages.${system} or { };
-
-                externalPackageSet = nixpkgs-lib.pipe inputs [
-                  (nixpkgs-lib.attrsets.mapAttrs (name: flake: mkPackageSet flake))
-                  (nixpkgs-lib.attrsets.filterAttrs (name: flakePkgs: flakePkgs != { }))
-                ];
-              in
-              externalPackageSet;
-          })
-
-          (final: prev: {
             deploy-rs = {
               inherit (prev) deploy-rs;
               lib = (inputs.deploy-rs.overlays.default final final).deploy-rs.lib;

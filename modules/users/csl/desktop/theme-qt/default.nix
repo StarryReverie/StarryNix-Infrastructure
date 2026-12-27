@@ -29,8 +29,10 @@ in
 
       file.xdg_config =
         let
-          derivationsPkgs = pkgs.pkgsExternal.starrynix-derivations;
-          kvlibadwaita = derivationsPkgs.kvlibadwaita.overrideAttrs {
+          nurInput = inputs.starrynix-derivations;
+          system = pkgs.stdenvNoCC.hostPlatform.system;
+
+          kvlibadwaita = nurInput.legacyPackages.${system}.kvlibadwaita.overrideAttrs {
             # Kvantum tries to modify the files directly when applying customizations
             postFixup = ''
               for file in $out/share/Kvantum/KvLibadwaita/*.kvconfig; do

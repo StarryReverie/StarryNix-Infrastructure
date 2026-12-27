@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -15,8 +16,9 @@ in
 
       file.xdg_config."hypr/hyprlock.conf".source =
         let
-          resourcesPkgs = pkgs.pkgsExternal.starrynix-resources;
-          wallpaperPackage = resourcesPkgs.wallpaperPackages.minimalism;
+          nurInput = inputs.starrynix-resources;
+          system = pkgs.stdenvNoCC.hostPlatform.system;
+          wallpaperPackage = nurInput.legacyPackages.${system}.wallpaperPackages.minimalism;
         in
         pkgs.replaceVars ./hyprlock.conf {
           backgroundPath = "${wallpaperPackage.wallpaperDir}/wallhaven-2y2wg6.jpg";

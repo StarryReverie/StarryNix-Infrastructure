@@ -106,7 +106,9 @@ in
       systemd.services."niri-swayidle" = {
         serviceConfig.ExecStart =
           let
-            screensaverPackage = pkgs.pkgsExternal.starrynix-derivations.nclock-screensaver;
+            nurInput = inputs.starrynix-derivations;
+            system = pkgs.stdenvNoCC.hostPlatform.system;
+            screensaverPackage = nurInput.legacyPackages.${system}.nclock-screensaver;
 
             lockCommand = "${lib.getExe pkgs.hyprlock}";
             screensaverCommand = lib.strings.concatStringsSep " " [
