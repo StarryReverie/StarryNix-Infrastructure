@@ -1,97 +1,105 @@
 { inputs, flakeRoot, ... }@specialArgs:
 injectedModules:
 let
-  module = inputs.nixpkgs.lib.pipe (inputs.ef.lib.loadFeatures (flakeRoot + /modules/features)) [
-    (inputs.ef.lib.runFeatures {
-      extraArgs = {
-        inherit flakeRoot inputs;
-      };
-      enabledFeatures = [
-        "system/core/initrd"
-        "system/core/localization"
-        "system/core/nix"
-        "system/core/nix/path"
-        "system/core/nix/substituters"
-        "system/core/user-management"
-        "system/desktop/dconf"
-        "system/desktop/font"
-        "system/desktop/login-manager/ly"
-        "system/desktop/manager"
-        "system/desktop/manager/niri"
-        "system/filesystem/ephemeral-root"
-        "system/filesystem/etc-overlay"
-        "system/filesystem/fhs-compatibility"
-        "system/hardware/bluetooth"
-        "system/hardware/cpu-scheduler"
-        "system/hardware/graphics/intel"
-        "system/hardware/key-mapper"
-        "system/hardware/memory/oom-management"
-        "system/hardware/memory/zram-swap"
-        "system/hardware/network"
-        "system/hardware/network/dns"
-        "system/hardware/network/proxy"
-        "system/hardware/network/wireless"
-        "system/hardware/network/wireless/profiles"
-        "system/hardware/power-management/eco"
-        "system/hardware/sound"
-        "system/program/firefox"
-        "system/program/nautilus"
-        "system/program/zsh"
-        "system/security/ban"
-        "system/security/escalation"
-        "system/security/keyring"
-        "system/security/pam"
-        "system/service/libvirt"
-        "system/service/selector4nix"
-        "system/service/ssh"
-        "system/service/ssh/agent"
-        "system/service/tailscale"
-      ]
-      ++ (builtins.map (name: "user/starryreverie/${name}") [
-        "core/environment"
-        "core/shell"
-        "core/shell/zsh"
-        "core/xdg/mime-apps"
-        "core/xdg/user-directories"
-        "desktop/theme/gtk"
-        "desktop/theme/qt"
-        "filesystem/ephemeral-root"
-        "program/bat"
-        "program/crychic"
-        "program/difftastic"
-        "program/direnv"
-        "program/eza"
-        "program/fastfetch"
-        "program/fd"
-        "program/fzf"
-        "program/git"
-        "program/glow"
-        "program/helix"
-        "program/htop"
-        "program/lazygit"
-        "program/mpv"
-        "program/nautilus"
-        "program/nix-tools"
-        "program/opencode"
-        "program/qq"
-        "program/ripgrep"
-        "program/rufin"
-        "program/sable"
-        "program/stinkpot"
-        "program/telegram"
-        "program/text-tools"
-        "program/vscode"
-        "program/yazi"
-        "program/zed"
-        "program/zellij"
-        "program/zotero"
-        "program/zoxide"
-        "security/keyring"
-      ]);
-    })
-    inputs.ef.lib.effectsToNixModules
-    (builtins.getAttr "nixos")
-  ];
+  module =
+    { pkgs, ... }:
+    {
+      imports =
+        let
+          module = inputs.nixpkgs.lib.pipe (inputs.ef.lib.loadFeatures (flakeRoot + /modules/features)) [
+            (inputs.ef.lib.runFeatures {
+              extraArgs = {
+                inherit flakeRoot inputs pkgs;
+              };
+              enabledFeatures = [
+                "system/core/initrd"
+                "system/core/localization"
+                "system/core/nix"
+                "system/core/nix/path"
+                "system/core/nix/substituters"
+                "system/core/user-management"
+                "system/desktop/dconf"
+                "system/desktop/font"
+                "system/desktop/login-manager/ly"
+                "system/desktop/manager"
+                "system/desktop/manager/niri"
+                "system/filesystem/ephemeral-root"
+                "system/filesystem/etc-overlay"
+                "system/filesystem/fhs-compatibility"
+                "system/hardware/bluetooth"
+                "system/hardware/cpu-scheduler"
+                "system/hardware/graphics/intel"
+                "system/hardware/key-mapper"
+                "system/hardware/memory/oom-management"
+                "system/hardware/memory/zram-swap"
+                "system/hardware/network"
+                "system/hardware/network/dns"
+                "system/hardware/network/proxy"
+                "system/hardware/network/wireless"
+                "system/hardware/network/wireless/profiles"
+                "system/hardware/power-management/eco"
+                "system/hardware/sound"
+                "system/program/firefox"
+                "system/program/nautilus"
+                "system/program/zsh"
+                "system/security/ban"
+                "system/security/escalation"
+                "system/security/keyring"
+                "system/security/pam"
+                "system/service/libvirt"
+                "system/service/selector4nix"
+                "system/service/ssh"
+                "system/service/ssh/agent"
+                "system/service/tailscale"
+              ]
+              ++ (builtins.map (name: "user/starryreverie/${name}") [
+                "core/environment"
+                "core/shell"
+                "core/shell/zsh"
+                "core/xdg/mime-apps"
+                "core/xdg/user-directories"
+                "desktop/theme/gtk"
+                "desktop/theme/qt"
+                "filesystem/ephemeral-root"
+                "program/bat"
+                "program/crychic"
+                "program/difftastic"
+                "program/direnv"
+                "program/eza"
+                "program/fastfetch"
+                "program/fd"
+                "program/fzf"
+                "program/git"
+                "program/glow"
+                "program/helix"
+                "program/htop"
+                "program/lazygit"
+                "program/mpv"
+                "program/nautilus"
+                "program/nix-tools"
+                "program/opencode"
+                "program/qq"
+                "program/ripgrep"
+                "program/rufin"
+                "program/sable"
+                "program/stinkpot"
+                "program/telegram"
+                "program/text-tools"
+                "program/vscode"
+                "program/yazi"
+                "program/zed"
+                "program/zellij"
+                "program/zotero"
+                "program/zoxide"
+                "security/keyring"
+              ]);
+            })
+            inputs.ef.lib.effectsToNixModules
+            (builtins.getAttr "nixos")
+          ];
+        in
+        [ module ];
+    };
 in
 inputs.nixpkgs.lib.nixosSystem {
   inherit specialArgs;
