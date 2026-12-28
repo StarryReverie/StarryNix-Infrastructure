@@ -8,6 +8,7 @@
     (efLib.useImplicitly "desktop/component/notification")
     (efLib.useImplicitly "desktop/component/taskbar")
     (efLib.useImplicitly "desktop/component/wallpaper")
+    (efLib.useExplicitly "desktop/input-method")
   ];
 
   computation =
