@@ -50,13 +50,13 @@ while (( $# )); do
 done
 
 if [ ${#selector_cmd[@]} -eq 0 ]; then
-  selector_cmd=(fzf)
+  selector_cmd=(@fzf@)
 fi
 
-command -v cliphist >/dev/null 2>&1 || { echo "cliphist not found" >&2; exit 2; }
+[ -x @cliphist@ ] || { echo "cliphist not found" >&2; exit 2; }
 
 # Read raw cliphist lines (each: index<TAB>content)
-mapfile -t raw_lines < <(cliphist list)
+mapfile -t raw_lines < <(@cliphist@ list)
 
 # If no entries, still call selector with single error message,
 # then print error to stderr and exit non-zero without copying.
@@ -83,7 +83,7 @@ done
 
 # If copying is requested, ensure wl-copy exists (only needed in that case)
 if [ "$copy_enabled" -eq 1 ]; then
-  command -v wl-copy >/dev/null 2>&1 || { echo "wl-copy not found" >&2; exit 2; }
+  [ -x @wlCopy@ ] || { echo "wl-copy not found" >&2; exit 2; }
 fi
 
 # Run selector with only the content shown
@@ -114,10 +114,10 @@ fi
 # If --copy was given, also send decoded bytes to wl-copy so stdout == clipboard.
 if [ "$copy_enabled" -eq 1 ]; then
   # tee duplicates decoded bytes to wl-copy and stdout
-  printf '%s\n' "$chosen_raw" | cliphist decode | wl-copy
+  printf '%s\n' "$chosen_raw" | @cliphist@ decode | @wlCopy@
 else
   # just print decoded bytes to stdout
-  printf '%s\n' "$chosen_raw" | cliphist decode
+  printf '%s\n' "$chosen_raw" | @cliphist@ decode
 fi
 
 exit 0
