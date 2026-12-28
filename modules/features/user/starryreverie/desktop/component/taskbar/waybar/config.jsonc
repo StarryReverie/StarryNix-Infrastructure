@@ -27,7 +27,7 @@
     "interval": "once",
     "format": " 󱄅  Applications ",
     "tooltip": false,
-    "on-click": "rofi -show drun"
+    "on-click": "@launcherRun@"
   },
   "clock": {
     "interval": 1,
@@ -50,7 +50,7 @@
   "custom/lock": {
     "interval": "once",
     "format": "  ",
-    "on-click": "hyprlock",
+    "on-click": "@lockerRun@",
     "tooltip": false
   },
   "tray": {
@@ -144,7 +144,7 @@
     "interval": "once",
     "tooltip": false,
     "format": " 󱅫 ",
-    "on-click": "swaync-client --toggle-panel --skip-wait",
-    "on-click-right": "swaync-client --toggle-dnd --skip-wait"
+    "on-click": "@notificationTogglePanel@",
+    "on-click-right": "@notificationToggleDnd@"
   }
 }
