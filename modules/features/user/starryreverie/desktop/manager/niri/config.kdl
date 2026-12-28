@@ -23,7 +23,7 @@ environment {
 }
 
 xwayland-satellite {
-    path "xwayland-satellite"
+    path "xwaylandSatellite"
 }
 
 input {
@@ -146,12 +146,12 @@ binds {
     //! Applications
     // Frequently used applications
     Mod+Q hotkey-overlay-title="Open Terminal" { spawn "alacritty" "msg" "create-window"; }
-    Mod+E hotkey-overlay-title="Open File Manager" { spawn "nautilus"; }
+    Mod+E hotkey-overlay-title="Open File Manager" { spawn "nautilus" "--new-window"; }
     Mod+W hotkey-overlay-title="Open Web Browser" { spawn "firefox"; }
-    Mod+Space hotkey-overlay-title="Open Launcher" { spawn "rofi" "-show" "drun"; }
-    Mod+V hotkey-overlay-title="Open Clipboard Selector" { spawn "clipboard-select" "--copy" "rofi" "-dmenu" "-p" "Clipboard"; }
-    Mod+N hotkey-overlay-title="Open Notification Center" { spawn "swaync-client" "--toggle-panel"; }
-    Mod+Shift+L hotkey-overlay-title="Lock Screen" { spawn "hyprlock"; }
+    Mod+Space hotkey-overlay-title="Open Launcher" { spawn-sh "@launcherBind@"; }
+    Mod+V hotkey-overlay-title="Open Clipboard Selector" { spawn-sh "@clipboardBind@"; }
+    Mod+N hotkey-overlay-title="Open Notification Center" { spawn-sh "@notificationBind@"; }
+    Mod+Shift+L hotkey-overlay-title="Lock Screen" { spawn-sh "@lockerBind@"; }
 
     // Screenshot
     Mod+S { screenshot; }
