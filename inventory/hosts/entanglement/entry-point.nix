@@ -71,6 +71,7 @@ let
                 "desktop/theme/qt"
                 "filesystem/ephemeral-root"
                 "hardware/sound"
+                "hardware/wireless"
                 "program/bat"
                 "program/crychic"
                 "program/difftastic"

@@ -45,6 +45,7 @@ let
                 "core/shell"
                 "core/shell/zsh"
                 "filesystem/ephemeral-root"
+                "hardware/wireless"
                 "program/bat"
                 "program/eza"
                 "program/fd"
