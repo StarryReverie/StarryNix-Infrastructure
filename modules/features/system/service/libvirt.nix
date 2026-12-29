@@ -5,6 +5,12 @@
     "system/hardware/network/proxy"
   ];
 
+  schemas.extensions.allowedUsers = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    description = "Users allowed to manage libvirt";
+    default = [ ];
+  };
+
   computation = { requisites, extensions, ... }: {
     extensions."system/filesystem/ephemeral-root" = {
       systemPersistence = {
@@ -29,6 +35,10 @@
       programs.virt-manager.enable = true;
 
       networking.firewall.trustedInterfaces = [ "virbr0" ];
+
+      users.users = lib.attrsets.genAttrs (lib.lists.uniqueStrings extensions.allowedUsers) (_: {
+        extraGroups = [ "libvirtd" ];
+      });
     };
   };
 }

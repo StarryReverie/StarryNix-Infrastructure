@@ -115,6 +115,7 @@ let
                 "program/zotero"
                 "program/zoxide"
                 "security/keyring"
+                "service/libvirt"
                 "service/oci-container"
               ]);
             })
