@@ -77,6 +77,7 @@ let
                 "desktop/theme/gtk"
                 "desktop/theme/qt"
                 "filesystem/ephemeral-root"
+                "hardware/sound"
                 "program/bat"
                 "program/cava"
                 "program/crychic"
