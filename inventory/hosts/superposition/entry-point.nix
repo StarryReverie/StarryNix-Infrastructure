@@ -89,6 +89,7 @@ let
                 "program/eza"
                 "program/fastfetch"
                 "program/fd"
+                "program/firefox"
                 "program/fzf"
                 "program/git"
                 "program/glow"
