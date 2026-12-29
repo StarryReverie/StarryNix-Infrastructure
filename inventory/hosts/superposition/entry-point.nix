@@ -115,6 +115,7 @@ let
                 "program/zotero"
                 "program/zoxide"
                 "security/keyring"
+                "service/oci-container"
               ]);
             })
             inputs.ef.lib.effectsToNixModules
