@@ -95,6 +95,7 @@ let
                 "program/glow"
                 "program/helix"
                 "program/htop"
+                "program/keepassxc"
                 "program/lazygit"
                 "program/lx-music"
                 "program/mpv"
