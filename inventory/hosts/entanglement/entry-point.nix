@@ -72,6 +72,7 @@ let
                 "filesystem/ephemeral-root"
                 "hardware/sound"
                 "hardware/wireless"
+                "program/alacritty"
                 "program/bat"
                 "program/crychic"
                 "program/difftastic"

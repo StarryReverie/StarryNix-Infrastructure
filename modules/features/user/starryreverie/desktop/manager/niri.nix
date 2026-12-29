@@ -9,6 +9,7 @@
     (efLib.useImplicitly "desktop/component/taskbar")
     (efLib.useImplicitly "desktop/component/wallpaper")
     (efLib.useExplicitly "desktop/input-method")
+    (efLib.useExplicitly "program/alacritty")
   ];
 
   computation =
