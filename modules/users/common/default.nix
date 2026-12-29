@@ -35,7 +35,7 @@ let
           # users that have done some customization through `custom.users.<user>.<domain>.<feature>`
           # are affected, so we only disable those defined in `custom.users` by default.
           enable = false;
-          # `users.users.csl.group is unset.`
+          # `users.users.<name>.group` is unset.
           group = config.users.groups.users.name;
           # `Exactly one of users.users.<name>.isSystemUser and users.users.<name>.isNormalUser must be set.`
           isNormalUser = true;
