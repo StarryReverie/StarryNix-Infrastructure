@@ -92,6 +92,7 @@ let
                 "program/qq"
                 "program/ripgrep"
                 "program/rufin"
+                "program/rust-toolchain"
                 "program/sable"
                 "program/stinkpot"
                 "program/telegram"
