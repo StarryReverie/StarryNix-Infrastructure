@@ -379,11 +379,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798484137,
-        "narHash": "sha256-6FdYWBUm51KVT2qinfvBy3RKQ+DU8kLGY9tddXp9Kqc=",
+        "lastModified": 1798597186,
+        "narHash": "sha256-JsRoNVGU2kYVCBBSJCi+PmmqPbM56Zkx1VvhTR5PshE=",
         "owner": "StarryReverie",
         "repo": "StarryNix-Derivations",
-        "rev": "a506b3a8ebcc079395c36e46756e9e66d37024e3",
+        "rev": "ca9b73996bbc89fd4302c5b2d333df7d78569727",
         "type": "github"
       },
       "original": {
