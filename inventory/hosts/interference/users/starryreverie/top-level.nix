@@ -20,27 +20,4 @@
   users.groups.starryreverie = {
     gid = config.users.users.starryreverie.uid;
   };
-
-  custom.users.starryreverie = {
-    applications = {
-      git.enable = true;
-      helix.enable = true;
-      htop.enable = true;
-      zsh.enable = true;
-    };
-    core = {
-      environment.enable = true;
-    };
-    programs = {
-      bat.enable = true;
-      eza.enable = true;
-      fd.enable = true;
-      ripgrep.enable = true;
-      stinkpot.enable = true;
-      zoxide.enable = true;
-    };
-    security = {
-      password.enable = true;
-    };
-  };
 }

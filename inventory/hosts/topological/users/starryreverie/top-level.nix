@@ -20,39 +20,4 @@
   users.groups.starryreverie = {
     gid = config.users.users.starryreverie.uid;
   };
-
-  custom.users.starryreverie = {
-    applications = {
-      git.enable = true;
-      helix.enable = true;
-      htop.enable = true;
-      lazygit.enable = true;
-      yazi.enable = true;
-      zellij.enable = true;
-      zsh.enable = true;
-    };
-    core = {
-      environment.enable = true;
-      ephemeralRootfs.enable = true;
-      xdg.enable = true;
-    };
-    hardware = {
-      wireless.enable = true;
-    };
-    programs = {
-      bat.enable = true;
-      difftastic.enable = true;
-      direnv.enable = true;
-      eza.enable = true;
-      fastfetch.enable = true;
-      fd.enable = true;
-      fzf.enable = true;
-      ripgrep.enable = true;
-      stinkpot.enable = true;
-      zoxide.enable = true;
-    };
-    security = {
-      password.enable = true;
-    };
-  };
 }
