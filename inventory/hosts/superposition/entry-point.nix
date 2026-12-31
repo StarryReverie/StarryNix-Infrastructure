@@ -80,6 +80,7 @@ let
             "program/alacritty"
             "program/bat"
             "program/cava"
+            "program/codex"
             "program/crychic"
             "program/difftastic"
             "program/direnv"
