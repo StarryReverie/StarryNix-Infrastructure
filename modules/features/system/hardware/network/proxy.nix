@@ -90,6 +90,7 @@
         let
           providers = [
             "coffeecloud"
+            "mesl"
           ];
 
           addIndentation =
